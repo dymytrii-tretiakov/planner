@@ -1,46 +1,36 @@
-# Room Planner (Canvas, TS)
+# Room Planner
 
-A minimal room planner built with Vite + TypeScript and HTML Canvas.
+Draw a room to scale, put in windows, doors, a bed and furniture, and move them until everything fits. It runs in the
+browser and keeps your rooms on your own device.
 
-- Sidebar shows room properties
-- Top bar has a Material-like "New Room" button that opens a dialog
-- Enter room width/height (meters); the room is centered and drawn on the canvas
-- OOP architecture: Room (model), CanvasRenderer (view), PlannerApp (controller)
+**[Open the planner](https://dymytrii-tretiakov.github.io/planner/)**
 
-## Run
+![A room of 6 by 4 metres with a window, a door, a bed and a table](docs/planner.png)
+
+## What it does
+
+- A room of any size in metres, with walls, a grid and dimensions
+- Windows and doors that slide along the walls; a door has a hinge side, an opening angle and can be mirrored
+- Beds with bedside tables, and furniture with your own names and sizes
+- Things stay inside the room and do not overlap
+- Several rooms saved in the browser (IndexedDB)
+
+Drag things to move them. Press <kbd>R</kbd> to turn the selected bed or piece of furniture.
+
+## Run it
 
 ```sh
 npm install
 npm run dev
 ```
 
-Open the Local URL printed by Vite (usually http://localhost:5173).
+## How it is built
 
-## Use
+TypeScript and the Canvas API, no framework and no runtime dependencies.
 
-- Click "New Room" in the top bar
-- Set Width and Height (meters) and click Create
-- The canvas shows a scaled room rectangle with labels; properties appear in the sidebar
+- `src/models`: the room and the things in it, in metres
+- `src/core/layers`: drawing and dragging, one layer for openings, one for beds, one for furniture
+- `src/core/storage`: saved rooms
+- `src/core/PlannerApp.ts`: connects the page to all of these
 
-## Project structure
-
-- `index.html`: Layout (sidebar, topbar, dialog, canvas)
-- `src/style.css`: Material-inspired styling (no external framework)
-- `src/app.ts`: OOP classes and app wiring
-- `src/main.ts`: Bootstraps the app
-
-## Next ideas
-
-- Zoom/pan gestures (wheel drag)
-- Snap-to-grid and rulers
-- Doors/windows and furniture elements
-- Persist rooms to localStorage
-
-## GitHub Pages
-
-The app auto-deploys to GitHub Pages on pushes to `main`.
-
-- Live URL (after first deploy):
-	https://dymytrii-tretiakov.github.io/planner/
-
-We set Vite base to `/planner/` in `vite.config.ts` and use a Pages workflow at `.github/workflows/deploy.yml`.
+Every push to `main` is published to GitHub Pages.
